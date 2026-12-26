@@ -1,0 +1,22 @@
+node_modules/
+.next/
+out/
+dist/
+coverage/
+
+# Environment / secrets
+.env
+.env.local
+.env.*.local
+
+# Databases
+*.db
+*.db-journal
+prisma/*.db
+
+# Generated eval output is committed deliberately (eval-results.json/.csv);
+# local logs and OS files are not.
+*.log
+.DS_Store
+tsconfig.tsbuildinfo
+next-env.d.ts

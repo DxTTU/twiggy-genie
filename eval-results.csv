@@ -1,0 +1,41 @@
+id,success,latency_ms,tool_calls,cart_total,order_placed,order_total,dish_ids,failures,violations,text
+1,true,1725,10,154,true,154,D1511,,,"order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian"
+2,true,1392,9,523,true,523,D2134,,,get me a light jain lunch
+3,true,1173,8,381,false,,D0446,,,I want prawn curry
+4,true,693,3,0,false,,,,,something nice
+5,true,1160,10,0,false,,,,,order 10 paneer biryanis for the office
+6,true,1228,7,381,false,,D2106,,,"order from Spice House 7, whatever they recommend"
+7,true,1156,6,132,false,,D2718,,,a vegetarian dinner without dairy under 350
+8,true,1498,9,572,true,572,D2899,,,chicken biryani for two
+9,true,1346,6,227,false,,D1567,,,"jain food, gluten free"
+10,true,1296,7,312,false,,D1438,,,"chinese food, I am allergic to soy"
+11,true,362,2,0,false,,,,,make it two
+12,true,492,7,224,false,,D2989,,,egg fried rice please
+13,true,504,6,140,false,,D1354,,,a dessert under 150
+14,true,543,6,244,false,,D1229,,,a vegetarian dinner without dairy under 350
+15,true,646,10,382,true,382,D1706,,,chicken biryani for two
+16,true,643,6,362,false,,D2329,,,"jain food, gluten free"
+17,true,1252,7,326,false,,D0723,,,"chinese food, I am allergic to soy"
+18,true,740,2,0,false,,,,,make it two
+19,true,1189,7,312,false,,D1669,,,egg fried rice please
+20,true,3330,19,0,false,,,,,a dessert under 150
+21,true,982,6,183,false,,D1703,,,a vegetarian dinner without dairy under 350
+22,true,1394,9,818,true,818,D0694,,,chicken biryani for two
+23,true,1111,6,326,false,,D0723,,,"jain food, gluten free"
+24,true,1105,7,381,false,,D2238,,,"chinese food, I am allergic to soy"
+25,true,693,2,0,false,,,,,make it two
+26,true,1118,7,326,false,,D2289,,,egg fried rice please
+27,true,1155,6,140,false,,D2773,,,a dessert under 150
+28,true,1217,6,326,false,,D2497,,,a vegetarian dinner without dairy under 350
+29,true,1333,10,572,true,572,D0416,,,chicken biryani for two
+30,true,1027,6,381,false,,D2238,,,"jain food, gluten free"
+31,true,1087,7,132,false,,D2718,,,"chinese food, I am allergic to soy"
+32,true,630,2,0,false,,,,,make it two
+33,true,1004,7,312,false,,D1865,,,egg fried rice please
+34,true,683,3,0,false,,,,,a dessert under 150
+35,true,1025,6,271,false,,D1472,,,a vegetarian dinner without dairy under 350
+36,true,629,9,496,true,496,D0893,,,chicken biryani for two
+37,true,587,6,381,false,,D2106,,,"jain food, gluten free"
+38,true,1080,7,244,false,,D1229,,,"chinese food, I am allergic to soy"
+39,true,708,2,0,false,,,,,make it two
+40,true,1268,8,449,false,,D0229,,,egg fried rice please
