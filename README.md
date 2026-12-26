@@ -1,6 +1,6 @@
 # Twiggy + Genie
 
-**Repo:** https://github.com/DxTTU/twiggy-genie · **Deploy:** see [DEPLOY.md](DEPLOY.md) (Vercel + Neon, click-by-click).
+**Repo:** https://github.com/DxTTU/twiggy-genie · **Live:** https://twiggy-genie-liard-gamma.vercel.app · **MCP endpoint:** `https://twiggy-genie-liard-gamma.vercel.app/mcp` (Streamable HTTP, bearer token from `POST /api/eval/token`) · **Deploy:** see [DEPLOY.md](DEPLOY.md) (Vercel + Neon, click-by-click).
 
 A food-ordering platform with three faces over one guarded commerce core:
 
