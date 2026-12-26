@@ -144,3 +144,59 @@ Postgres (schema is compatible — no enums, JSON-string allergens), and move
 Genie session state to Redis/DB or use sticky sessions. The commerce core
 is stateless per request, so it scales horizontally as-is; confirmation
 consumption is already atomic in the database.
+
+## Diagram
+
+```mermaid
+flowchart TD
+    UI[Web UI - app/page.tsx] --> API[REST API routes]
+    Genie[Genie chat agent - lib/genie.ts] --> Core
+    MCPClient[External MCP client / Inspector] -->|Streamable HTTP + bearer token| MCP[MCP endpoint /mcp - 8 tools]
+    API --> Core[Commerce core - lib/commerce.ts]
+    MCP --> Core
+    Core --> Guard[Guardrails - lib/guardrails.ts<br/>diet, allergens, budget, ETA]
+    Core --> DB[(Prisma - SQLite local / Neon Postgres prod)]
+    Core --> Confirm[OrderConfirmation<br/>user-bound, expiring, single-use]
+```
+
+Every client (UI, Genie, external MCP agents) funnels into the same
+commerce core, so no client choice can bypass a guardrail.
+
+## Data model
+
+Prisma schema (`prisma/schema.prisma`), 13 models:
+
+| Model | Purpose |
+|---|---|
+| `User`, `UserProfile`, `Address`, `UserPreference` | Account (bcrypt hash), diet/allergens/budget/city, saved addresses and preferences |
+| `Restaurant`, `Dish` | Seeded dataset (120 / 3,000), original IDs preserved, diet/Jain/spice/allergen/price/prep-time attributes |
+| `Cart`, `CartItem` | One active cart per user, single-restaurant, dish prices snapshotted on add |
+| `Order`, `OrderItem`, `OrderStatusHistory` | Placed orders, price snapshots, PLACED→DELIVERED status history |
+| `OrderConfirmation` | Backend-issued confirmation IDs: user-bound, cart fingerprint, total, expiry, one-time use |
+| `Conversation`, `ConversationMessage` | Genie conversation records |
+
+Ownership is enforced in queries (every cart/order/confirmation lookup is
+scoped to the authenticated user), totals are computed server-side, and
+checkout consumes the confirmation atomically inside a transaction.
+
+## Trade-offs
+
+- **Deterministic Genie vs LLM agent:** no LLM key was available, so Genie
+  is a deterministic parser. Cost is zero and behaviour is reproducible for
+  eval, but unusual phrasings may get a clarifying question. Safety never
+  depends on the parser — the commerce core re-validates everything, and
+  the parser is the documented plug-in point for a future LLM.
+- **SQLite locally, Postgres in production:** zero-setup local dev with a
+  Postgres-compatible schema (no enums, allergens as JSON strings); the
+  live deployment runs Neon Postgres. Build auto-selects the provider from
+  `DATABASE_URL`.
+- **Single Next.js app vs separate services:** Commerce API, MCP server and
+  Genie share one deployable and one commerce core. Simpler to deploy and
+  impossible to diverge on guardrails; the cost is coupled scaling (see
+  Scaling notes — the core itself is stateless per request).
+- **Stateless MCP transport:** WebStandard Streamable HTTP with JSON
+  responses fits Next.js App Router and serverless hosting; no server-side
+  MCP session state to lose between instances.
+- **Conservative safety over recall:** unknown allergen data is treated as
+  unsafe and filters can only tighten profile restrictions, so some
+  possibly-safe dishes are hidden rather than risking a violation.
