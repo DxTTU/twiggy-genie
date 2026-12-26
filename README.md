@@ -272,3 +272,53 @@ remains safe regardless — worst case Genie re-previews and asks again.
   (`WebStandardStreamableHTTPServerTransport` from the official SDK) because
   Next.js App Router speaks Web Standard `Request`/`Response`; it is the
   same Streamable HTTP protocol, stateless with JSON responses.
+
+## Test logins
+
+No shared demo account is needed (and none is seeded with a known password):
+
+- **Automated testing / MCP:** use `POST /api/eval/token` (see "Eval token"
+  above). It creates a fresh, isolated test user with the diet/allergens/
+  city/budget you pass and returns `{"token": "..."}`. That bearer token
+  works for both the REST API and the `/mcp` endpoint, locally and on the
+  live deployment.
+- **Web UI:** register a new account in the UI (email + password, bcrypt
+  hashed), then set diet/allergens/budget in your profile. Registration is
+  open; there is no pre-seeded login to share.
+
+## Feature status
+
+| Feature | Status |
+|---|---|
+| Dataset import/seed (120 restaurants, 3,000 dishes, idempotent) | Done |
+| Restaurant search + menus with diet/allergen safety flags | Done |
+| Cart, preview, confirmation-ID checkout, order lifecycle simulator | Done |
+| Auth (register/login, bcrypt + JWT) and user isolation | Done |
+| `POST /api/eval/token` test-token contract | Done |
+| MCP server, Streamable HTTP at `/mcp`, bearer auth, 8 tools | Done |
+| Genie chat agent (deterministic parser, multi-turn, tool trace) | Done |
+| Guardrails in backend code (diet, allergens, budget, closed restaurants, prompt injection) | Done |
+| Tests (57) and eval runner (40/40 intents) | Done |
+| Live deployment (Vercel + Neon Postgres) | Done |
+| LLM-backed Genie / streaming responses | Not done — deterministic agent, request/response + trace (see Known limitations) |
+| Payments, real delivery/rider integration | Out of scope — simulated fulfilment |
+
+## AI usage log
+
+This project was built with AI assistance, disclosed honestly:
+
+- **What AI did:** an AI coding assistant (Muse) wrote most of the
+  implementation — commerce core, MCP tools, Genie parser, UI, tests, eval
+  runner and docs — from a detailed human-written specification, and ran
+  the tests/eval and deployment verification.
+- **Human decisions:** the architecture choices (single commerce core shared
+  by UI/Genie/MCP, backend-generated single-use confirmation IDs, guardrails
+  enforced in code rather than prompts), the deterministic-agent trade-off
+  (no LLM key available; zero eval cost), SQLite-locally/Postgres-in-prod,
+  account creation and the Neon/Vercel connection, and final review before
+  submission.
+- **Verification, not trust:** AI output was checked by running it — 57
+  automated tests, a 40-intent eval with zero constraint violations, and
+  live endpoint checks (homepage, eval token, MCP 401 + tools/list) — rather
+  than accepted on assertion. Known limitations and deviations are listed
+  above instead of being hidden.
