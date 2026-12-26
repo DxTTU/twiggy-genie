@@ -1,5 +1,7 @@
 # Twiggy + Genie
 
+**Repo:** https://github.com/DxTTU/twiggy-genie · **Deploy:** see [DEPLOY.md](DEPLOY.md) (Vercel + Neon, click-by-click).
+
 A food-ordering platform with three faces over one guarded commerce core:
 
 1. **Twiggy web app** — browse/search restaurants, view menus with per-user
